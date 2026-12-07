@@ -42,7 +42,7 @@ def test_unit_is_reserve():
 def test_states_actual_ci_state():
     # The repo has no .gitlab-ci.yml; the file must say so, not invent a pipeline.
     if not (ROOT / ".gitlab-ci.yml").exists():
-        assert "no CI" in CLAUDE.read_text(encoding="utf-8").lower()
+        assert "no ci" in CLAUDE.read_text(encoding="utf-8").lower()
 
 
 def test_no_secret_looking_strings():
