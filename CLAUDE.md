@@ -12,7 +12,7 @@ Owned by the reserve unit (Commander cmd-reserve); the repo does not say otherwi
 - Run: nothing to run yet.
 - CI: no CI. There is no `.gitlab-ci.yml`, so no launch-sequence include and no pipeline runs on MRs. Say so on the MR and do not invent a pipeline.
 - Deploy: none. No Argo CD application, namespace or k8s directory exists for this repo.
-- Ship: MR to `main`, then `hyperharness ship --no-wait` on your own MR once the test passes locally.
+- Ship: Draft MR to `main` once the test passes, then review. `hyperharness ship` stops with `Missing CI config file` here, so mark the reviewed request ready and merge that exact head through the merge request API.
 
 ## Layout and traps
 

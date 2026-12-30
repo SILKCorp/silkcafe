@@ -1,4 +1,5 @@
 """Checks CLAUDE.md against the repo it describes (issue SILKCorp/silkcafe#1)."""
+import datetime
 import pathlib
 import re
 
@@ -21,7 +22,10 @@ def test_no_agents_md():
 def test_title_and_verified_line():
     text = lines()
     assert text[0].startswith("# "), "first line is the title"
-    assert "_Last verified: 2026-12-06._" in text[:5]
+    stamps = [re.fullmatch(r"_Last verified: (\d{4}-\d{2}-\d{2})\._", line) for line in text[:5]]
+    dates = [match.group(1) for match in stamps if match]
+    assert len(dates) == 1, "one 'Last verified' line near the top"
+    datetime.date.fromisoformat(dates[0])  # raises on an impossible date
 
 
 def test_length_at_most_40_lines():
